@@ -79,6 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .flap .out{background:#CDC2AE}.flap .lin{background:#EDE6D6;transform:rotateX(180deg)}.flap .lin svg{width:100%;height:100%}
 .seal{position:absolute;left:50%;top:60%;z-index:6;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;padding:0;background:none;filter:drop-shadow(0 6px 6px rgba(60,45,20,.35));animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.07)}}
+.ini{display:flex!important;align-items:center;justify-content:center;white-space:nowrap}.ini i{font:italic 13px "Gilda Display",serif;margin:4px 2px 0}
 .seal span{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:#A0834F;color:#F3E6C8;font:30px/1 "Mrs Saint Delafield",cursive;transition:transform .7s cubic-bezier(.3,0,.2,1),opacity .7s}
 .seal span:first-child{clip-path:polygon(0 0,55% 0,40% 45%,58% 60%,45% 100%,0 100%)}
 .seal span:last-child{clip-path:polygon(55% 0,100% 0,100% 100%,45% 100%,58% 60%,40% 45%)}
@@ -103,7 +104,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="env-front"><i></i><i></i><i></i></div>
       <div class="flap"><div class="out"></div><div class="lin"><svg viewBox="0 0 370 166" preserveAspectRatio="none" id="liner"></svg></div></div>
       <svg class="art draw env-bq" id="envBq" viewBox="0 0 320 300" aria-hidden="true"></svg>
-      <button class="seal" id="seal" aria-label="Romper el sello y abrir la invitación"><span>LE</span><span>LE</span></button>
+      <button class="seal" id="seal" aria-label="Romper el sello y abrir la invitación"><span class="ini">LE</span><span class="ini">LE</span></button>
     </div>
     <p class="hint" data-k="tHint">Toca el sello para abrir</p>
   </div>
@@ -138,7 +139,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .arch .lead{font-size:13px;letter-spacing:.14em;color:var(--soft);margin:0}
 .names svg{width:100%;height:auto;display:block;overflow:visible}
 .names text{font-family:"Mrs Saint Delafield",cursive;font-size:92px;fill:transparent;stroke:var(--olive);stroke-width:1;stroke-dasharray:1400;stroke-dashoffset:1400}
-.names.go text{animation:write 2.6s ease forwards}.names.go text.b{animation-delay:1.6s}
+.names.go text{animation:write 2.6s ease forwards}.names.go text.b{animation-delay:1.9s}
+.names text.y{font:italic 400 46px "Gilda Display",serif;fill:var(--gold);stroke:none;opacity:0;stroke-dasharray:none}.names.go text.y{animation:yin .9s ease 1.3s forwards}
+@keyframes yin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes write{70%{stroke-dashoffset:0;fill:transparent}to{stroke-dashoffset:0;fill:var(--olive);stroke-width:0}}
 .full{font-size:14px;color:var(--soft);margin:18px 0 0;line-height:1.5;white-space:pre-line}
 .date{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:20px;font:400 15px "Gilda Display",serif}
@@ -153,7 +156,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="arch" data-r="zoom">
     <svg class="art draw crown" viewBox="0 -24 300 164" aria-hidden="true" id="crown"></svg><svg class="art draw bq-r" viewBox="0 0 320 300" aria-hidden="true" id="bqR"></svg><svg class="art draw bq-l" viewBox="0 0 320 300" aria-hidden="true" id="bqL"></svg>
     <p class="lead" data-k="frase">Con la bendición de Dios y nuestras familias</p>
-    <div class="names" id="names"><svg viewBox="0 0 400 230" role="img" aria-label="Nombres de los novios"><text x="200" y="92" text-anchor="middle" id="n1">Liliana</text><text class="b" x="200" y="210" text-anchor="middle" id="n2">Evin</text></svg></div>
+    <div class="names" id="names"><svg viewBox="0 0 400 290" role="img" aria-label="Nombres de los novios"><text x="200" y="92" text-anchor="middle" id="n1">Liliana</text><text class="y" x="200" y="158" text-anchor="middle">y</text><text class="b" x="200" y="270" text-anchor="middle" id="n2">Evin</text></svg></div>
     <p class="full" id="full"></p>
     <div class="dwrap"><div class="date"><span id="dDay">Sábado</span><b id="dNum">30</b><span id="dMon">Enero<br>2027</span></div></div>
     <p class="scrolldn">Desliza ↓</p>
@@ -251,7 +254,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="band" style="padding-top:84px">
   <div class="card gift" data-r="unfold">
-    <div class="wax">LE</div>
+    <div class="wax ini">LE</div>
     <svg width="64" height="44" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="6" width="60" height="36" rx="3"/><path d="M2 8l30 20L62 8"/><circle cx="32" cy="27" r="5" fill="currentColor" opacity=".35"/></svg>
     <h2 data-k="tReg">Regalos</h2>
     <p style="margin:0;color:var(--soft)" data-k="regalos"></p>
@@ -434,7 +437,7 @@ const ph=(el,i)=>{const src=C.fotos[i];el.innerHTML=src?`<div class="im" style="
 const render=()=>{
   document.documentElement.dataset.theme=C.tema;
   $$('[data-k]').forEach(e=>{const v=C[e.dataset.k];if(v!=null)e.textContent=v});
-  $('#n1').textContent=C.n1;$('#n2').textContent=C.n2;$('#full').textContent=C.full;
+  $('#n1').textContent=C.n1;$('#n2').textContent=C.n2;$$('.ini').forEach(e=>e.innerHTML=esc((C.n1||'L')[0])+'<i>y</i>'+esc((C.n2||'E')[0]));$('#full').textContent=C.full;
   const f=fdate(C.fecha);$('#dDay').textContent=cap(f.dia);$('#dNum').textContent=f.num;$('#dMon').innerHTML=esc(cap(f.mes))+'<br>'+esc(f.y);$('#envDate').textContent=f.dd;
   $('#footTx').textContent=`${f.num} de ${f.mes} de ${f.y} · ${C.ciudad.split(',')[0]}`;
   const lim=new Date(C.limite+'T12:00:00');$('#limite').textContent='Te agradecemos confirmar antes del '+lim.toLocaleDateString('es-SV',{day:'numeric',month:'long'});
