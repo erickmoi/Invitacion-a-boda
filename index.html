@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liliana &amp; Evin</title>
+<title>Liliana y Evin</title>
 <meta property="og:title" content="Liliana &amp; Evin · Nos casamos">
 <meta property="og:description" content="30 de enero de 2027 · Suchitoto">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,12 +82,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes pulse{50%{transform:scale(1.07)}}
 .ini{display:flex!important;align-items:center;justify-content:center;white-space:nowrap}.ini i{font:italic 13px var(--ft);margin:4px 2px 0}
 .seal span{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:#A0834F;color:#F3E6C8;font:30px/1 var(--fs);transition:transform .7s cubic-bezier(.3,0,.2,1),opacity .7s}
-.seal span:first-child{clip-path:polygon(0 0,55% 0,40% 45%,58% 60%,45% 100%,0 100%)}
-.seal span:last-child{clip-path:polygon(55% 0,100% 0,100% 100%,45% 100%,58% 60%,40% 45%)}
+.seal span:nth-of-type(1){clip-path:polygon(0 0,55% 0,40% 45%,58% 60%,45% 100%,0 100%)}
+.seal span:nth-of-type(2){clip-path:polygon(55% 0,100% 0,100% 100%,45% 100%,58% 60%,40% 45%)}
 .seal::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed rgba(243,230,200,.55);z-index:1;transition:opacity .3s}
-.open .seal{animation:none}.open .seal::before{opacity:0}
-.open .seal span:first-child{transform:translate(-60px,90px) rotate(-70deg);opacity:0}
-.open .seal span:last-child{transform:translate(60px,100px) rotate(80deg);opacity:0}
+.crack .seal,.open .seal{animation:none}.crack .seal::before,.open .seal::before{opacity:0}
+.seal .ck{position:absolute;inset:0;z-index:3;pointer-events:none}.seal .ck path{fill:none;stroke:#5E4A26;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.crack .seal .ck path{animation:ck .32s ease-out forwards}@keyframes ck{to{stroke-dashoffset:0}}
+.crack .seal{animation:press .34s cubic-bezier(.3,1.6,.5,1)}@keyframes press{0%{transform:scale(1)}35%{transform:scale(.86)}100%{transform:scale(1.04)}}
+.crack .env{animation:shake .42s ease .28s}@keyframes shake{20%{transform:translateX(-5px) rotate(-1deg)}45%{transform:translateX(4px) rotate(.8deg)}70%{transform:translateX(-2px)}}
+.seal::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #E9D3A2;opacity:0;pointer-events:none}
+.open .seal::after{animation:ring .9s ease-out}@keyframes ring{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(2.6)}}
+.open .seal .ck{opacity:0;transition:opacity .2s}
+.chip-w{position:absolute;left:50%;top:60%;width:8px;height:8px;margin:-4px;z-index:8;background:#A0834F;pointer-events:none;transition:transform .9s cubic-bezier(.15,.7,.35,1),opacity .9s ease .25s}
+.spark{position:absolute;left:50%;top:60%;width:4px;height:4px;margin:-2px;border-radius:50%;z-index:8;background:#F6E7C0;box-shadow:0 0 6px #F6E7C0;pointer-events:none;transition:transform .7s ease-out,opacity .7s ease-out}
+.open .seal span:nth-of-type(1){transform:translate(-60px,90px) rotate(-70deg);opacity:0}
+.open .seal span:nth-of-type(2){transform:translate(60px,100px) rotate(80deg);opacity:0}
 .open .flap{transform:rotateX(180deg);z-index:1}
 .open .env-card{transform:translateY(-58%)}
 .env-bq{position:absolute;left:-16%;bottom:-24%;width:64%;z-index:7;--olive:#4F5A3F;--gold:#A0834F;--paper:#FBF8F1;--sage:#A9B394;--leaf:#ECEBDA;transition:transform 1s ease,opacity 1s}
@@ -101,11 +110,11 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="tag"><small data-k="tTag">INVITACIÓN PARA</small><b id="tgName">Invitado especial</b><span id="tgPases">2 pases</span></div>
     <div class="env" id="env">
       <div class="env-back"></div>
-      <div class="env-card"><div><div class="script" data-k="pareja">Liliana &amp; Evin</div><small id="envDate">30 · 01 · 2027</small></div></div>
+      <div class="env-card"><div><div class="script" data-k="pareja">Liliana y Evin</div><small id="envDate">30 · 01 · 2027</small></div></div>
       <div class="env-front"><i></i><i></i><i></i></div>
       <div class="flap"><div class="out"></div><div class="lin"><svg viewBox="0 0 370 166" preserveAspectRatio="none" id="liner"></svg></div></div>
       <svg class="art draw env-bq" id="envBq" viewBox="0 0 320 300" aria-hidden="true"></svg>
-      <button class="seal" id="seal" aria-label="Romper el sello y abrir la invitación"><span class="ini">LE</span><span class="ini">LE</span></button>
+      <button class="seal" id="seal" aria-label="Romper el sello y abrir la invitación"><span class="ini">LE</span><span class="ini">LE</span><svg class="ck" viewBox="0 0 76 76" aria-hidden="true"><path pathLength="1" d="M42 4L31 24L44 34L29 45L41 58L34 72"/><path pathLength="1" d="M44 34L58 30M29 45L16 50M31 24L22 17"/></svg></button>
     </div>
     <p class="hint" data-k="tHint">Toca el sello para abrir</p>
   </div>
@@ -140,9 +149,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .arch .lead{font-size:13px;letter-spacing:.14em;color:var(--soft);margin:0}
 .names svg{width:100%;height:auto;display:block;overflow:visible}
 .names text{font-family:var(--fs);font-size:calc(92px*var(--fss));fill:transparent;stroke:var(--olive);stroke-width:1;stroke-dasharray:1400;stroke-dashoffset:1400}
-.names.go text{animation:write 2.6s ease forwards}.names.go text.b{animation-delay:1.9s}
-.names text.y{font:italic 400 46px var(--ft);fill:var(--gold);stroke:none;opacity:0;stroke-dasharray:none}.names.go text.y{animation:yin .9s ease 1.3s forwards}
-@keyframes yin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.names.go text{animation:write 4.6s cubic-bezier(.45,.05,.4,1) forwards}.names.go text.b{animation-delay:3.4s}
+.names tspan.y{font:italic 400 40px var(--ft);fill:var(--gold);stroke:none;fill-opacity:0;transition:fill-opacity 1.4s ease 3s}.names.go tspan.y{fill-opacity:1}
+
 @keyframes write{70%{stroke-dashoffset:0;fill:transparent}to{stroke-dashoffset:0;fill:var(--olive);stroke-width:0}}
 .full{font-size:14px;color:var(--soft);margin:18px 0 0;line-height:1.5;white-space:pre-line}
 .date{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:20px;font:400 15px var(--ft)}
@@ -157,7 +166,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="arch" data-r="zoom">
     <svg class="art draw crown" viewBox="0 -24 300 164" aria-hidden="true" id="crown"></svg><svg class="art draw bq-r" viewBox="0 0 320 300" aria-hidden="true" id="bqR"></svg><svg class="art draw bq-l" viewBox="0 0 320 300" aria-hidden="true" id="bqL"></svg>
     <p class="lead" data-k="frase">Con la bendición de Dios y nuestras familias</p>
-    <div class="names" id="names"><svg viewBox="0 0 400 290" role="img" aria-label="Nombres de los novios"><text x="200" y="92" text-anchor="middle" id="n1">Liliana</text><text class="y" x="200" y="158" text-anchor="middle">y</text><text class="b" x="200" y="270" text-anchor="middle" id="n2">Evin</text></svg></div>
+    <div class="names" id="names"><svg viewBox="0 0 400 200" role="img" aria-label="Nombres de los novios"><text x="200" y="88" text-anchor="middle" id="n1">Liliana</text><text class="b" x="200" y="172" text-anchor="middle" id="n2"><tspan class="y" dx="-4">y</tspan><tspan dx="10" id="n2t">Evin</tspan></text></svg></div>
     <p class="full" id="full"></p>
     <div class="dwrap"><div class="date"><span id="dDay">Sábado</span><b id="dNum">30</b><span id="dMon">Enero<br>2027</span></div></div>
     <p class="scrolldn">Desliza ↓</p>
@@ -317,7 +326,7 @@ footer .script{font-size:60px;line-height:1;color:var(--olive);position:relative
 footer p{color:var(--soft);font-size:14px;margin:8px 0 0}
 </style>
 <footer data-r="zoom">
-  <div class="fw"><div class="script" data-k="pareja">Liliana &amp; Evin</div></div>
+  <div class="fw"><div class="script" data-k="pareja">Liliana y Evin</div></div>
   <p id="footTx">30 de enero de 2027 · Suchitoto</p>
   <p class="demo" id="footDemo">Vista previa: fotos de muestra hasta recibir las de los novios. <a href="#admin" style="color:var(--olive)">Abrir panel</a></p>
 </footer>
@@ -361,7 +370,7 @@ footer p{color:var(--soft);font-size:14px;margin:8px 0 0}
 </style>
 <div id="adm" class="hide">
   <div class="login" id="login"><div>
-    <p class="script" style="font-size:56px;margin:0;color:var(--olive)">Liliana &amp; Evin</p>
+    <p class="script" style="font-size:56px;margin:0;color:var(--olive)">Liliana y Evin</p>
     <h1>Panel de la invitación</h1>
     <p style="color:var(--soft)">Escribe tu PIN de 4 dígitos</p>
     <div class="pin" id="pin"><input inputmode="numeric" maxlength="1" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" aria-label="Dígito 3"><input inputmode="numeric" maxlength="1" aria-label="Dígito 4"></div>
@@ -408,7 +417,7 @@ footer p{color:var(--soft);font-size:14px;margin:8px 0 0}
 {
 /* URL de la aplicación web de Apps Script (termina en /exec). Vacío = modo demostración en este navegador. */
 const API_URL='https://script.google.com/macros/s/AKfycbwtR6RY7K6QsEXNoYN--I8mW1l2-Z7dLVZ58qn6EnU2iQugIoagyZ21XR3nkBAKtvcRQg/exec';
-const DEF={pareja:'Liliana & Evin',n1:'Liliana',n2:'Evin',full:'Liliana Candelaria García Melgar\n&\nEvin Samuel Dubón Herrera',fecha:'2027-01-30T15:00:00-06:00',frase:'Con la bendición de Dios y nuestras familias',ciudad:'Suchitoto, Cuscatlán',
+const DEF={pareja:'Liliana y Evin',n1:'Liliana',n2:'Evin',full:'Liliana Candelaria García Melgar\n&\nEvin Samuel Dubón Herrera',fecha:'2027-01-30T15:00:00-06:00',frase:'Con la bendición de Dios y nuestras familias',ciudad:'Suchitoto, Cuscatlán',
 ev:[{t:'Ceremonia',h:'3:00 p. m.',l:'Parroquia Santa Lucía, Suchitoto',m:'https://maps.app.goo.gl/DHoDtt2yEvVLz8QV9',w:'Parroquia Santa Lucía Suchitoto'},{t:'Recepción',h:'4:30 p. m.',l:'Restaurante Los Lechones de Lucía, Suchitoto',m:'https://maps.app.goo.gl/REjUx4bXaX9tQtLN8',w:'Los Lechones de Lucia Suchitoto'}],
 dress:'A comodidad de los invitados',dressNota:'Ven como te sientas bien para celebrar con nosotros.',consejo:'Las calles del centro son empedradas: unos zapatos cómodos te harán disfrutar más el camino.',
 historia:'Aquí va la historia de Liliana y Evin: cómo se conocieron, su primera cita y el momento en que decidieron caminar juntos para siempre.\n\nEste texto se edita desde el panel.',
@@ -447,7 +456,7 @@ const ph=(el,i)=>{const src=C.fotos[i];el.innerHTML=src?`<div class="im" style="
 const render=()=>{
   document.documentElement.dataset.theme=C.tema;{const a=FS(),b=FT(),r=document.documentElement.style;loadFonts([a,b].filter(f=>f!==FONTS.s[0]&&f!==FONTS.t[0]));r.setProperty('--fs','"'+a.n+'",cursive');r.setProperty('--ft','"'+b.n+'",Georgia,serif');r.setProperty('--fss',a.s)}
   $$('[data-k]').forEach(e=>{const v=C[e.dataset.k];if(v!=null)e.textContent=v});
-  $('#n1').textContent=C.n1;$('#n2').textContent=C.n2;$$('.ini').forEach(e=>e.innerHTML=esc((C.n1||'L')[0])+'<i>y</i>'+esc((C.n2||'E')[0]));$('#full').textContent=C.full;
+  $('#n1').textContent=C.n1;$('#n2t').textContent=C.n2;$$('.ini').forEach(e=>e.innerHTML=esc((C.n1||'L')[0])+'<i>y</i>'+esc((C.n2||'E')[0]));$('#full').textContent=C.full;
   const f=fdate(C.fecha);$('#dDay').textContent=cap(f.dia);$('#dNum').textContent=f.num;$('#dMon').innerHTML=esc(cap(f.mes))+'<br>'+esc(f.y);$('#envDate').textContent=f.dd;
   $('#footTx').textContent=`${f.num} de ${f.mes} de ${f.y} · ${C.ciudad.split(',')[0]}`;
   const lim=new Date(C.limite+'T12:00:00');$('#limite').textContent='Te agradecemos confirmar antes del '+lim.toLocaleDateString('es-SV',{day:'numeric',month:'long'});
@@ -461,7 +470,7 @@ const render=()=>{
   const p=G?G.p:2;$('#tgName').textContent=G?G.n:'Invitado especial';$('#tgPases').textContent=pz(p)+' reservados';
   $('#who').textContent=G?G.n:'Querido invitado';$('#pases').textContent=pz(p)+' reservados';$('#nameBox').classList.toggle('hide',!!G);
   qty=p;$('#qty').textContent=qty;
-  if(C.cancion)$('#song').src=C.cancion;
+  if(C.cancion&&$('#song').getAttribute('src')!==C.cancion)$('#song').src=C.cancion;
   io&&$$('[data-r],#tl,.art.draw:not(#envBq)').forEach(el=>io.observe(el));
 };
 
@@ -533,7 +542,15 @@ mus.onclick=()=>{if(song.paused)play();else{song.pause();setPlay(false)}};
 setPlay(false);
 
 const leaves=()=>{let h='';for(let i=0;i<16;i++){const pet=i%3===0,sz=pet?10:14,d=9+Math.random()*9;h+=`<i style="left:${Math.random()*100}%;animation-duration:${d}s;animation-delay:-${Math.random()*d}s"><b style="animation-duration:${2+Math.random()*2}s">${pet?`<svg width="12" height="12" viewBox="-8 -8 16 16"><path d="M0 -6C5 -6 7 0 3 5C1 7 -1 7 -3 5C-7 0 -5 -6 0 -6Z" fill="#FFFDF8" stroke="#C9B48C" stroke-width=".7"/><path d="M0 -3C1 0 1 2 0 5" stroke="#D9CBAE" stroke-width=".5" fill="none"/></svg>`:`<svg width="${sz+6}" height="${sz}" viewBox="-2 -7 32 14"><path d="${ART.leafPath(28,5)}" fill="#C9CFB4" stroke="#6E7A5A" stroke-width=".8"/><path d="M-2 0Q14 .5 27 0" stroke="#6E7A5A" stroke-width=".6" fill="none"/></svg>`}</b></i>`}$('#leaves').innerHTML=h};
-$('#seal').onclick=()=>{const env=$('#env');if(env.classList.contains('open'))return;try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}env.classList.add('open');$('#ew').classList.add('opened');if(C.musica==='1')play();setTimeout(()=>{$('#intro').classList.add('gone');$('#tools').classList.remove('hide');leaves();document.fonts.ready.then(()=>$('#names').classList.add('go'))},2600)};
+$('#seal').onclick=()=>{const env=$('#env'),w=$('#ew');if(w.dataset.busy)return;w.dataset.busy=1;
+  try{navigator.vibrate&&navigator.vibrate([18,40,30])}catch(e){}
+  if(C.musica==='1')play();w.classList.add('crack');
+  setTimeout(()=>{env.classList.add('open');w.classList.add('opened');
+    for(let i=0;i<14;i++){const c=document.createElement('i'),a=Math.random()*Math.PI*2,d=50+Math.random()*90,sz=4+Math.random()*7;c.className='chip-w';c.style.width=c.style.height=sz+'px';c.style.clipPath=`polygon(${Math.random()*40}% 0,100% ${Math.random()*40}%,${60+Math.random()*40}% 100%,0 ${50+Math.random()*50}%)`;env.appendChild(c);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) rotate(${Math.random()*540}deg)`;c.style.opacity=0}));setTimeout(()=>c.remove(),1300)}
+    for(let i=0;i<10;i++){const k=document.createElement('i'),a=Math.random()*Math.PI*2,d=30+Math.random()*60;k.className='spark';env.appendChild(k);requestAnimationFrame(()=>requestAnimationFrame(()=>{k.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.3)`;k.style.opacity=0}));setTimeout(()=>k.remove(),900)}
+  },360);
+  setTimeout(()=>{$('#intro').classList.add('gone');$('#tools').classList.remove('hide');leaves();document.fonts.ready.then(()=>$('#names').classList.add('go'))},3000)};
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 const par=()=>{const h=innerHeight;$$('.frame .im').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;im.style.transform=`translateY(${((r.top+r.height/2)/h-.5)*-30}px)`})};
@@ -594,7 +611,7 @@ const TF=[['#','Datos principales'],['n1','Nombre de la novia'],['n2','Nombre de
 ['#','Botones de confirmación'],['si','Botón de sí'],['siSub','Texto bajo el sí'],['no','Botón de no'],['noSub','Texto bajo el no']];
 const drawTexts=()=>{C.cap1=(C.caps&&C.caps[0])||'';$('#texts').innerHTML=TF.map(([k,l,r])=>k==='#'?`<h3>${l}</h3>`:`<label for="t_${k}">${l}</label>${r?`<textarea class="fld" id="t_${k}" rows="${r}">${esc(C[k])}</textarea>`:`<input class="fld" id="t_${k}" value="${esc(C[k])}">`}`).join('')+'<h3>Itinerario</h3>'+C.ev.map((e,i)=>`<label for="e_${i}_t">Nombre del momento ${i+1}</label><input class="fld" id="e_${i}_t" value="${esc(e.t)}"><label for="e_${i}_h">Hora</label><input class="fld" id="e_${i}_h" value="${esc(e.h)}"><label for="e_${i}_l">Lugar</label><input class="fld" id="e_${i}_l" value="${esc(e.l)}"><label for="e_${i}_m">Enlace de Google Maps</label><input class="fld" id="e_${i}_m" value="${esc(e.m)}">`).join('')};
 const pushCfg=async()=>{await api('saveCfg',{pin:PIN,cfg:C});render();toast('Guardado: la invitación ya muestra los cambios')};
-$('#saveT').onclick=()=>{TF.forEach(([k])=>{if(k!=='#')C[k]=$('#t_'+k).value});C.caps=[C.cap1,...((C.caps||[]).slice(1))];delete C.cap1;C.pareja=C.n1+' & '+C.n2;C.ev.forEach((e,i)=>{e.t=$(`#e_${i}_t`).value;e.h=$(`#e_${i}_h`).value;e.l=$(`#e_${i}_l`).value;e.m=$(`#e_${i}_m`).value;e.w=e.l});pushCfg()};
+$('#saveT').onclick=()=>{TF.forEach(([k])=>{if(k!=='#')C[k]=$('#t_'+k).value});C.caps=[C.cap1,...((C.caps||[]).slice(1))];delete C.cap1;C.pareja=C.n1+' y '+C.n2;C.ev.forEach((e,i)=>{e.t=$(`#e_${i}_t`).value;e.h=$(`#e_${i}_h`).value;e.l=$(`#e_${i}_l`).value;e.m=$(`#e_${i}_m`).value;e.w=e.l});pushCfg()};
 const drawFonts=()=>{loadFonts(FONTS.s.slice(1));loadFonts(FONTS.t.slice(1));
   $('#fS').innerHTML=FONTS.s.map(f=>`<button data-f="${f.n}" aria-pressed="${f===FS()}"><b style="font-family:'${f.n}',cursive;font-size:${Math.round(40*f.s+4)}px">${esc(C.n1)} y ${esc(C.n2)}</b><small>${f.n}</small></button>`).join('');
   $('#fT').innerHTML=FONTS.t.map(f=>`<button data-f="${f.n}" aria-pressed="${f===FT()}"><b style="font-family:'${f.n}',serif;font-size:22px">Nuestra historia</b><small>${f.n}</small></button>`).join('');
@@ -608,11 +625,14 @@ const open2=()=>{$('#login').classList.add('hide');$('#app').classList.remove('h
 const pins=$$('#pin input');pins.forEach((p,i)=>{p.oninput=async()=>{p.value=p.value.replace(/\D/g,'');if(p.value&&i<3)pins[i+1].focus();const v=pins.map(x=>x.value).join('');if(v.length===4){let r;try{r=await api('login',{pin:v})}catch(err){$('#pinErr').textContent='Sin conexión con la hoja. Intenta de nuevo.';pins.forEach(x=>x.value='');pins[0].focus();return}$('#pinErr').textContent=r&&r.error==='pin'?'PIN incorrecto':'';if(r&&r.role){PIN=v;ROLE=r.role;C={...DEF,...r.cfg};GS=r.guests;open2()}else{$('#pin').classList.remove('shake');void $('#pin').offsetWidth;$('#pin').classList.add('shake');pins.forEach(x=>x.value='');pins[0].focus()}}};p.onkeydown=e=>{if(e.key==='Backspace'&&!p.value&&i)pins[i-1].focus()}});
 $('#preview').onclick=e=>{e.preventDefault();location.hash='preview'};
 
+const resetInv=()=>{scrollTo(0,0);$('#intro').classList.remove('gone');$('#env').classList.remove('open');$('#ew').classList.remove('opened','crack');delete $('#ew').dataset.busy;$('#tools').classList.add('hide');$('#form').classList.remove('hide');$('#done').classList.add('hide');ans=null;$$('.opt button').forEach(x=>x.setAttribute('aria-pressed','false'));$('#step').classList.add('off');$('#names').classList.remove('go');song.pause();setPlay(false)};
+let routeN=0;
 const route=async()=>{const h=location.hash.slice(1);const adm=h==='admin';$('#adm').classList.toggle('hide',!adm);$('#inv').classList.toggle('hide',adm);
   if(adm){document.documentElement.dataset.theme='light';pins[0]&&!PIN&&pins[0].focus();return}
+  const n=++routeN;resetInv();render();tickc();
   const id=h.startsWith('i-')?h.slice(2):new URLSearchParams(location.search).get('i');
-  try{const r=await api('load',{id});C={...DEF,...r.cfg};G=r.guest}catch(e){C=DEF;G=null}
-  render();tickc();scrollTo(0,0);$('#intro').classList.remove('gone');$('#env').classList.remove('open');$('#ew').classList.remove('opened');$('#tools').classList.add('hide');$('#form').classList.remove('hide');$('#done').classList.add('hide');ans=null;$$('.opt button').forEach(x=>x.setAttribute('aria-pressed','false'));$('#step').classList.add('off');$('#names').classList.remove('go');song.pause();setPlay(false)};
+  try{const r=await api('load',{id});if(n!==routeN)return;C={...DEF,...r.cfg};G=r.guest}catch(e){if(n!==routeN)return;C=DEF;G=null}
+  render();tickc()};
 if(API_URL){['#reset','#pinDemo','#footDemo'].forEach(q=>$(q)&&$(q).remove())}
 addEventListener('hashchange',route);route();
 }
