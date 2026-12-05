@@ -96,7 +96,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <div id="intro" role="dialog" aria-label="Abrir invitación">
   <div class="env-wrap" id="ew">
-    <div class="tag"><small>INVITACIÓN PARA</small><b id="tgName">Invitado especial</b><span id="tgPases">2 pases</span></div>
+    <div class="tag"><small data-k="tTag">INVITACIÓN PARA</small><b id="tgName">Invitado especial</b><span id="tgPases">2 pases</span></div>
     <div class="env" id="env">
       <div class="env-back"></div>
       <div class="env-card"><div><div class="script" data-k="pareja">Liliana &amp; Evin</div><small id="envDate">30 · 01 · 2027</small></div></div>
@@ -105,7 +105,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <svg class="art draw env-bq" id="envBq" viewBox="0 0 320 300" aria-hidden="true"></svg>
       <button class="seal" id="seal" aria-label="Romper el sello y abrir la invitación"><span>LE</span><span>LE</span></button>
     </div>
-    <p class="hint">Toca el sello para abrir</p>
+    <p class="hint" data-k="tHint">Toca el sello para abrir</p>
   </div>
 </div>
 
@@ -183,8 +183,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .count span{font-size:13px;color:var(--soft)}
 </style>
 <section class="band" style="text-align:center">
-  <h2 data-r="rise">Faltan</h2>
-  <p class="kicker" data-r="rise">para el día en que decimos «sí»</p>
+  <h2 data-r="rise" data-k="tFaltan">Faltan</h2>
+  <p class="kicker" data-r="rise" data-k="tFaltanSub">para el día en que decimos «sí»</p>
   <div class="count" data-r="unfold"><div><b id="cd">--</b><span>días</span></div><div><b id="ch">--</b><span>horas</span></div><div><b id="cm">--</b><span>min</span></div><div><b id="cs">--</b><span>seg</span></div></div>
 </section>
 
@@ -200,10 +200,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts .btn{min-height:40px;padding:0 14px;font-size:14px}
 </style>
 <section class="band">
-  <h2 data-r="rise">Itinerario</h2>
+  <h2 data-r="rise" data-k="tItin">Itinerario</h2>
   <p class="kicker" data-r="rise" data-k="ciudad">Suchitoto, Cuscatlán</p>
   <div class="tl" id="tl" data-r="rise"></div>
-  <div style="text-align:center" data-r="zoom"><a class="btn" id="cal" href="#">Agregar a mi calendario</a></div>
+  <div style="text-align:center" data-r="zoom"><a class="btn" id="cal" href="#" data-k="tCal">Agregar a mi calendario</a></div>
 </section>
 
 <figure class="photo" data-r="rise"><div class="duo"><div class="frame tall" data-foto="1"></div><div class="frame tall" data-foto="2"></div></div><figcaption data-k="pie2">Nuestro lugar favorito es a tu lado</figcaption></figure>
@@ -220,13 +220,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .flipc p{margin:0}
 </style>
 <section class="band">
-  <h2 data-r="rise">Código de vestimenta</h2>
+  <h2 data-r="rise" data-k="tVest">Código de vestimenta</h2>
   <div class="card dress" data-r="unfold">
     <svg viewBox="0 0 110 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M30 14c4 6 12 6 16 0l4 10-6 6 10 70H16l10-70-6-6z"/><path d="M28 30q10 8 20 0"/><path d="M72 12l8 6 8-6 8 8-4 22v58H68V42l-4-22z"/><path d="M80 18l-3 30M80 18l3 30M74 56h12"/></svg>
     <div><p style="font:400 22px/1.2 'Gilda Display',serif" data-k="dress">A comodidad de los invitados</p><p style="color:var(--soft);font-size:15px;margin-top:6px" data-k="dressNota">Ven como te sientas bien para celebrar con nosotros.</p></div>
   </div>
   <div class="flipc" id="flip" data-r="rise"><button class="in2" aria-label="Voltear tarjeta de consejo">
-    <div class="f"><p><span style="font:400 20px 'Gilda Display',serif">Un consejo de Suchitoto</span><br><span style="font-size:14px;opacity:.8">Toca para voltear</span></p></div>
+    <div class="f"><p><span style="font:400 20px 'Gilda Display',serif" data-k="tConsejo">Un consejo de Suchitoto</span><br><span style="font-size:14px;opacity:.8" data-k="tVoltear">Toca para voltear</span></p></div>
     <div class="k"><p style="font-size:15px" data-k="consejo">Las calles del centro son empedradas: unos zapatos cómodos te harán disfrutar más el camino.</p></div>
   </button></div>
 </section>
@@ -239,7 +239,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pol figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:28px/1 "Mrs Saint Delafield",cursive;color:#4F5A3F}
 </style>
 <section class="band">
-  <h2 data-r="rise">Nuestra historia</h2>
+  <h2 data-r="rise" data-k="tHist">Nuestra historia</h2>
   <div class="card" data-r="unfold"><p class="story" data-k="historia"></p></div>
   <div class="pile" id="pile" data-r="zoom"></div>
 </section>
@@ -253,7 +253,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="card gift" data-r="unfold">
     <div class="wax">LE</div>
     <svg width="64" height="44" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="6" width="60" height="36" rx="3"/><path d="M2 8l30 20L62 8"/><circle cx="32" cy="27" r="5" fill="currentColor" opacity=".35"/></svg>
-    <h2>Regalos</h2>
+    <h2 data-k="tReg">Regalos</h2>
     <p style="margin:0;color:var(--soft)" data-k="regalos"></p>
   </div>
 </section>
@@ -281,7 +281,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 </style>
 <section class="band" id="rsvpSec">
-  <h2 data-r="rise">Confirma tu asistencia</h2>
+  <h2 data-r="rise" data-k="tConf">Confirma tu asistencia</h2>
   <p class="kicker" data-r="rise" id="limite"></p>
   <div class="card rsvp" data-r="unfold">
     <form id="form" novalidate>
@@ -294,7 +294,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
       <div class="step off" id="step"><span>¿Cuántos asistirán?</span><div><button type="button" id="mn" aria-label="Menos">−</button><output id="qty">1</output><button type="button" id="pl" aria-label="Más">+</button></div></div>
       <textarea class="fld" id="msg" rows="2" placeholder="Un mensaje para los novios (opcional)"></textarea>
-      <button class="btn fill" id="send" style="width:100%">Enviar confirmación</button>
+      <button class="btn fill" id="send" style="width:100%" data-k="tSend">Enviar confirmación</button>
     </form>
     <div class="done hide" id="done">
       <p class="script" style="font-size:54px;line-height:1;color:var(--olive);margin:0">¡Gracias!</p>
@@ -404,7 +404,7 @@ ev:[{t:'Ceremonia',h:'3:00 p. m.',l:'Parroquia Santa Lucía, Suchitoto',m:'https
 dress:'A comodidad de los invitados',dressNota:'Ven como te sientas bien para celebrar con nosotros.',consejo:'Las calles del centro son empedradas: unos zapatos cómodos te harán disfrutar más el camino.',
 historia:'Aquí va la historia de Liliana y Evin: cómo se conocieron, su primera cita y el momento en que decidieron caminar juntos para siempre.\n\nEste texto se edita desde el panel.',
 regalos:'Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, agradeceremos tu muestra de aprecio en sobre.',
-limite:'2027-01-15',si:'¡Ahí estaré!',siSub:'Cuenten conmigo para celebrar',no:'Esta vez no podré',noSub:'Les envío todo mi cariño',pie1:'Juntos, para siempre',pie2:'Nuestro lugar favorito es a tu lado',
+limite:'2027-01-15',si:'¡Ahí estaré!',siSub:'Cuenten conmigo para celebrar',no:'Esta vez no podré',noSub:'Les envío todo mi cariño',pie1:'Juntos, para siempre',tTag:'INVITACIÓN PARA',tHint:'Toca el sello para abrir',tFaltan:'Faltan',tFaltanSub:'para el día en que decimos «sí»',tItin:'Itinerario',tCal:'Agregar a mi calendario',tVest:'Código de vestimenta',tConsejo:'Un consejo de Suchitoto',tVoltear:'Toca para voltear',tHist:'Nuestra historia',tReg:'Regalos',tConf:'Confirma tu asistencia',tSend:'Enviar confirmación',pie2:'Nuestro lugar favorito es a tu lado',
 caps:['Cómo empezó','Primer viaje','La propuesta','Nuestro lugar','Para siempre'],fotos:[],cancion:'assets/musica/cancion.mp3',
 wa:'50368245853',tema:'light',musica:'1',tpl:'Hola {nombre}, con mucha alegría te compartimos nuestra invitación de boda. Tienes {pases} reservados. Ábrela aquí: {enlace}'};
 const SEED=[{id:'fl7k',n:'Familia López',p:3,t:'',sent:1,r:{a:'si',q:2,m:'¡Felicidades!'}},{id:'am2q',n:'Andrea Martínez',p:1,t:'',sent:0},{id:'fr9x',n:'Familia Ramírez',p:4,t:'',sent:1,r:{a:'no',q:0,m:''}}];
@@ -575,10 +575,13 @@ const shareImg=async g=>{await document.fonts.ready;const c=document.createEleme
   $('#shr').onclick=async()=>{try{const b=await (await fetch(url)).blob(),file=new File([b],'invitacion.jpg',{type:'image/jpeg'});await navigator.share({files:[file],text:C.tpl.replace('{nombre}',g.n).replace('{pases}',pz(+g.p)).replace('{enlace}',link(g.id))});g.sent=1;save();drawList()}catch(e){toast('Compartir funciona en el sitio publicado; aquí guarda la imagen manteniéndola presionada')}}};
 $('#gAdd').onclick=()=>{const n=$('#gN').value.trim();if(!n){$('#gErr').textContent='Escribe el nombre del invitado';return}$('#gErr').textContent='';GS.unshift({id:Math.random().toString(36).slice(2,6),n,p:Math.max(1,Math.min(10,+$('#gP').value||1)),t:$('#gT').value.trim(),sent:0});save();$('#gN').value='';$('#gT').value='';drawList();toast('Invitado agregado')};
 $('#gN').oninput=()=>$('#gErr').textContent='';$('#gQ').oninput=drawList;
-const TF=[['n1','Nombre de la novia'],['n2','Nombre del novio'],['full','Nombres completos',3],['fecha','Fecha y hora (AAAA-MM-DDTHH:MM:00-06:00)'],['frase','Frase de inicio'],['ciudad','Ciudad'],['historia','Nuestra historia',6],['dress','Código de vestimenta'],['dressNota','Nota de vestimenta',2],['consejo','Consejo (tarjeta que se voltea)',2],['regalos','Texto de regalos',3],['limite','Fecha límite para confirmar (AAAA-MM-DD)'],['si','Botón de sí'],['siSub','Texto bajo el sí'],['no','Botón de no'],['noSub','Texto bajo el no'],['pie1','Frase bajo la primera foto'],['pie2','Frase bajo las dos fotos']];
-const drawTexts=()=>{$('#texts').innerHTML=TF.map(([k,l,r])=>`<label for="t_${k}">${l}</label>${r?`<textarea class="fld" id="t_${k}" rows="${r}">${esc(C[k])}</textarea>`:`<input class="fld" id="t_${k}" value="${esc(C[k])}">`}`).join('')+C.ev.map((e,i)=>`<h3>${esc(e.t)}</h3><label for="e_${i}_h">Hora</label><input class="fld" id="e_${i}_h" value="${esc(e.h)}"><label for="e_${i}_l">Lugar</label><input class="fld" id="e_${i}_l" value="${esc(e.l)}"><label for="e_${i}_m">Enlace de Google Maps</label><input class="fld" id="e_${i}_m" value="${esc(e.m)}">`).join('')};
+const TF=[['#','Datos principales'],['n1','Nombre de la novia'],['n2','Nombre del novio'],['full','Nombres completos',3],['fecha','Fecha y hora (AAAA-MM-DDTHH:MM:00-06:00)'],['frase','Frase sobre los nombres'],['ciudad','Ciudad'],['limite','Fecha límite para confirmar (AAAA-MM-DD)'],
+['#','Títulos'],['tTag','Etiqueta del sobre'],['tHint','Indicación para abrir el sobre'],['tFaltan','Título del contador'],['tFaltanSub','Frase bajo el contador'],['tItin','Título del itinerario'],['tCal','Botón de calendario'],['tVest','Título de vestimenta'],['tConsejo','Frente de la tarjeta que se voltea'],['tVoltear','Indicación de la tarjeta que se voltea'],['tHist','Título de la historia'],['cap1','Título bajo la foto de la historia'],['tReg','Título de regalos'],['tConf','Título de confirmación'],['tSend','Botón para enviar la confirmación'],['pie1','Frase bajo la primera foto'],['pie2','Frase bajo las dos fotos'],
+['#','Textos'],['historia','Nuestra historia',6],['dress','Código de vestimenta'],['dressNota','Nota de vestimenta',2],['consejo','Consejo (reverso de la tarjeta)',2],['regalos','Texto de regalos',3],
+['#','Botones de confirmación'],['si','Botón de sí'],['siSub','Texto bajo el sí'],['no','Botón de no'],['noSub','Texto bajo el no']];
+const drawTexts=()=>{C.cap1=(C.caps&&C.caps[0])||'';$('#texts').innerHTML=TF.map(([k,l,r])=>k==='#'?`<h3>${l}</h3>`:`<label for="t_${k}">${l}</label>${r?`<textarea class="fld" id="t_${k}" rows="${r}">${esc(C[k])}</textarea>`:`<input class="fld" id="t_${k}" value="${esc(C[k])}">`}`).join('')+'<h3>Itinerario</h3>'+C.ev.map((e,i)=>`<label for="e_${i}_t">Nombre del momento ${i+1}</label><input class="fld" id="e_${i}_t" value="${esc(e.t)}"><label for="e_${i}_h">Hora</label><input class="fld" id="e_${i}_h" value="${esc(e.h)}"><label for="e_${i}_l">Lugar</label><input class="fld" id="e_${i}_l" value="${esc(e.l)}"><label for="e_${i}_m">Enlace de Google Maps</label><input class="fld" id="e_${i}_m" value="${esc(e.m)}">`).join('')};
 const pushCfg=async()=>{await api('saveCfg',{pin:PIN,cfg:C});render();toast('Guardado: la invitación ya muestra los cambios')};
-$('#saveT').onclick=()=>{TF.forEach(([k])=>C[k]=$('#t_'+k).value);C.pareja=C.n1+' & '+C.n2;C.ev.forEach((e,i)=>{e.h=$(`#e_${i}_h`).value;e.l=$(`#e_${i}_l`).value;e.m=$(`#e_${i}_m`).value;e.w=e.l});pushCfg()};
+$('#saveT').onclick=()=>{TF.forEach(([k])=>{if(k!=='#')C[k]=$('#t_'+k).value});C.caps=[C.cap1,...((C.caps||[]).slice(1))];delete C.cap1;C.pareja=C.n1+' & '+C.n2;C.ev.forEach((e,i)=>{e.t=$(`#e_${i}_t`).value;e.h=$(`#e_${i}_h`).value;e.l=$(`#e_${i}_l`).value;e.m=$(`#e_${i}_m`).value;e.w=e.l});pushCfg()};
 const segs=()=>{$$('#tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===C.tema));$$('#mus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===C.musica))};
 $$('#tema button').forEach(b=>b.onclick=()=>{C.tema=b.dataset.v;segs()});$$('#mus button').forEach(b=>b.onclick=()=>{C.musica=b.dataset.v;segs()});
 $('#saveA').onclick=()=>{C.tpl=$('#msgTpl').value;if(ROLE==='admin')C.wa=$('#aWa').value.replace(/\D/g,'')||C.wa;pushCfg()};
