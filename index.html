@@ -144,8 +144,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .date b{font:400 44px/1 "Gilda Display",serif;color:var(--olive);padding:0 14px;border-inline:1px solid var(--gold)}
 .crown{position:absolute;width:260px;top:-96px;left:50%;margin-left:-130px}
 .bq-l{position:absolute;width:170px;left:-46px;bottom:-62px}.bq-r{position:absolute;width:140px;right:-40px;top:26px}
-.dwrap{position:relative;margin-top:10px;padding:26px 0 58px}.dwrap .date{position:relative;margin:0}
-.wreath{position:absolute;left:50%;width:290px;margin-left:-145px;top:-8px}
+.dwrap{position:relative;margin-top:20px;padding:0 0 30px}.dwrap .date{position:relative;margin:0}
 .scrolldn{margin-top:4px;font-size:13px;color:var(--soft);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 </style>
@@ -155,7 +154,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="lead" data-k="frase">Con la bendición de Dios y nuestras familias</p>
     <div class="names" id="names"><svg viewBox="0 0 400 230" role="img" aria-label="Nombres de los novios"><text x="200" y="92" text-anchor="middle" id="n1">Liliana</text><text class="b" x="200" y="210" text-anchor="middle" id="n2">Evin</text></svg></div>
     <p class="full" id="full"></p>
-    <div class="dwrap"><svg class="art draw wreath" viewBox="0 0 300 130" aria-hidden="true" id="wreath"></svg><div class="date"><span id="dDay">Sábado</span><b id="dNum">30</b><span id="dMon">Enero<br>2027</span></div></div>
+    <div class="dwrap"><div class="date"><span id="dDay">Sábado</span><b id="dNum">30</b><span id="dMon">Enero<br>2027</span></div></div>
     <p class="scrolldn">Desliza ↓</p>
   </div>
 </section>
@@ -233,16 +232,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 .story{white-space:pre-line;margin:0 0 6px}
-.pile{position:relative;height:380px;margin-top:20px;touch-action:none}
-.pol{position:absolute;left:50%;top:20px;width:210px;margin-left:-105px;background:#FFFDF8;padding:10px 10px 38px;border-radius:3px;box-shadow:0 14px 24px -12px rgba(30,30,20,.5);cursor:grab;touch-action:none;user-select:none;margin-block:0}
-.pol.drag{cursor:grabbing;box-shadow:0 26px 34px -14px rgba(30,30,20,.6)}
+.pile{position:relative;height:320px;margin-top:30px}
+.pol{position:absolute;left:50%;top:10px;width:240px;margin:0 0 0 -120px;background:#FFFDF8;padding:12px 12px 44px;border-radius:3px;box-shadow:0 14px 24px -12px rgba(30,30,20,.5);transform:rotate(-3deg)}
 .pol .frame{border:0;box-shadow:none;aspect-ratio:1}
 .pol figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:28px/1 "Mrs Saint Delafield",cursive;color:#4F5A3F}
 </style>
 <section class="band">
   <h2 data-r="rise">Nuestra historia</h2>
   <div class="card" data-r="unfold"><p class="story" data-k="historia"></p></div>
-  <p class="kicker" style="margin:26px 0 0;text-align:center" data-r="rise">Arrastra las fotos para verlas todas</p>
   <div class="pile" id="pile" data-r="zoom"></div>
 </section>
 
@@ -311,11 +308,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 footer{text-align:center;padding:10px 18px 120px}
 footer .script{font-size:60px;line-height:1;color:var(--olive);position:relative}
-.fw{position:relative;max-width:340px;margin:0 auto;padding:46px 0 78px}.fw svg{position:absolute;inset:0;width:100%;height:100%}
+.fw{position:relative;max-width:340px;margin:0 auto;padding:20px 0 10px}.fw svg{position:absolute;inset:0;width:100%;height:100%}
 footer p{color:var(--soft);font-size:14px;margin:8px 0 0}
 </style>
 <footer data-r="zoom">
-  <div class="fw"><svg class="art draw" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="fwr"></svg><div class="script" data-k="pareja">Liliana &amp; Evin</div></div>
+  <div class="fw"><div class="script" data-k="pareja">Liliana &amp; Evin</div></div>
   <p id="footTx">30 de enero de 2027 · Suchitoto</p>
   <p class="demo" id="footDemo">Vista previa: fotos de muestra hasta recibir las de los novios. <a href="#admin" style="color:var(--olive)">Abrir panel</a></p>
 </footer>
@@ -445,17 +442,14 @@ const render=()=>{
   const d0=new Date(C.fecha),gc=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,'');
   $('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Boda de '+C.n1+' y '+C.n2)+'&dates='+gc(d0)+'/'+gc(new Date(d0.getTime()+7*36e5))+'&location='+encodeURIComponent(C.ev[0].l)+'&details='+encodeURIComponent(C.ev.map(e=>e.t+' '+e.h+' · '+e.l).join('\n'));
   $$('[data-foto]').forEach(el=>ph(el,+el.dataset.foto));
-  const rot=[-8,6,-3,9,-5];
-  $('#pile').innerHTML=C.caps.map((c,i)=>`<figure class="pol" style="transform:translate(${(i-2)*14}px,${i*8}px) rotate(${rot[i]}deg);z-index:${i+1}" data-x="${(i-2)*14}" data-y="${i*8}" data-r0="${rot[i]}"><div class="frame" data-f="${i+4}"></div><figcaption>${esc(c)}</figcaption></figure>`).join('');
-  $$('#pile .frame').forEach(el=>ph(el,+el.dataset.f));drag();
+  $('#pile').innerHTML=`<figure class="pol"><div class="frame" data-f="4"></div><figcaption>${esc((C.caps&&C.caps[0])||'')}</figcaption></figure>`;
+  $$('#pile .frame').forEach(el=>ph(el,+el.dataset.f));
   const p=G?G.p:2;$('#tgName').textContent=G?G.n:'Invitado especial';$('#tgPases').textContent=pz(p)+' reservados';
   $('#who').textContent=G?G.n:'Querido invitado';$('#pases').textContent=pz(p)+' reservados';$('#nameBox').classList.toggle('hide',!!G);
   qty=p;$('#qty').textContent=qty;
   if(C.cancion)$('#song').src=C.cancion;
   io&&$$('[data-r],#tl,.art.draw:not(#envBq)').forEach(el=>io.observe(el));
 };
-let z=10;
-const drag=()=>$$('.pol').forEach(p=>{let sx,sy,ox,oy;p.onpointerdown=e=>{p.setPointerCapture(e.pointerId);p.classList.add('drag');p.style.zIndex=++z;sx=e.clientX;sy=e.clientY;ox=+p.dataset.x;oy=+p.dataset.y;p.style.transition='box-shadow .2s'};p.onpointermove=e=>{if(!p.classList.contains('drag'))return;const W=$('#pile').clientWidth/2-60;p.dataset.x=Math.max(-W,Math.min(W,ox+e.clientX-sx));p.dataset.y=Math.max(-20,Math.min(150,oy+e.clientY-sy));p.style.transform=`translate(${p.dataset.x}px,${p.dataset.y}px) rotate(${(e.clientX-sx)/12}deg) scale(1.05)`};p.onpointerup=()=>{p.classList.remove('drag');p.style.transition='transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .2s';p.style.transform=`translate(${p.dataset.x}px,${p.dataset.y}px) rotate(${p.dataset.r0}deg)`}});
 
 const ART=(()=>{
 const F=n=>Math.round(n*10)/10;
@@ -509,8 +503,6 @@ ART.seed(11);$('#envBq').innerHTML=ART.spray(110,200,-45,1);setTimeout(()=>$('#e
 ART.seed(5);$('#crown').innerHTML=ART.spray(150,122,-90,.72,{arms:[-82,-48,-16,16,48,82]});
 ART.seed(9);$('#bqL').innerHTML=ART.spray(120,190,-60,.85);
 ART.seed(21);$('#bqR').innerHTML=ART.spray(220,150,-140,.75,{arms:[-50,-20,10,40]});
-ART.seed(3);$('#wreath').innerHTML=ART.laurel(300,130,{n:10,L:22,W:5.4});
-ART.seed(13);$('#fwr').innerHTML=ART.laurel(300,150,{n:11,L:25,W:6});
 {ART.seed(17);let L='';[[-20,150,90,110,170,40,260,10],[60,175,150,140,250,120,390,60],[-10,60,60,20,120,-5,200,-10],[180,170,250,110,320,100,400,30]].forEach(p=>L+=ART.branch(p,{n:9,L:30,W:6.5,olives:1}));
 $('#liner').innerHTML='<g style="--olive:#8E9A76;--leaf:#F1EEE1;--sage:#A9B394;--paper:#EDE6D6">'+L+'</g>';$('#liner').setAttribute('class','art');$('#liner').setAttribute('preserveAspectRatio','xMidYMid slice')}
 {const css="<style>.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}.st,.lf,.vn,.vn2,.fr{stroke:%23A9B394}.lf,.fr,.bg,.bgf{fill:none}.vn2{stroke-width:.5}.fl,.rb{stroke:%23B89A63}</style>";

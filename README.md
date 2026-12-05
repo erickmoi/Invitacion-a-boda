@@ -31,7 +31,7 @@ PIN de demostración: novios `3001`, administrador `0130`. Los PIN reales se val
 
 ## Archivos pendientes
 
-- `assets/fotos/`: 1 principal + 2 para la sección doble + 1 final + 5 para las polaroids (historia).
+- `assets/fotos/`: 5 fotos: 1 principal (arco), 2 para la sección doble, 1 final y 1 para la polaroid de Nuestra historia.
 - `assets/musica/cancion.mp3`: la canción, recortada desde el segundo que elijan.
 
 ## Pendientes
