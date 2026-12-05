@@ -38,7 +38,7 @@ PIN de demostración: novios `3001`, administrador `0130`. Los PIN reales se val
 
 - [ ] Fotos y canción
 - [x] Google Sheet con formato
-- [ ] Pegar y publicar Apps Script, poner API_URL
+- [x] Apps Script publicado y API_URL puesta
 - [ ] Vista previa personalizada en WhatsApp (Netlify Edge Function)
 - [ ] Publicar en Netlify
 
