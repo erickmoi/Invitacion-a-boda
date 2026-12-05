@@ -37,6 +37,18 @@ PIN de demostración: novios `3001`, administrador `0130`. Los PIN reales se val
 ## Pendientes
 
 - [ ] Fotos y canción
-- [ ] Google Sheet + Apps Script (invitados, confirmaciones, textos)
+- [x] Google Sheet con formato
+- [ ] Pegar y publicar Apps Script, poner API_URL
 - [ ] Vista previa personalizada en WhatsApp (Netlify Edge Function)
 - [ ] Publicar en Netlify
+
+## Hoja de cálculo
+
+[Boda Liliana & Evin · Invitados](https://docs.google.com/spreadsheets/d/1wCdjofMPKwCI9gzK6HZmjWHiM9Iw5GDM06iKfDaQ00Y/edit)
+
+- **Resumen**: totales, avance, días restantes, últimas respuestas y quién falta.
+- **Invitados**: una fila por invitación. El enlace se arma solo con la clave `sitio` de Textos.
+- **Respuestas**: historial de cada confirmación.
+- **Textos**: lo que muestra la invitación; el panel escribe aquí.
+
+El código de Apps Script está en `apps-script/Codigo.gs`.

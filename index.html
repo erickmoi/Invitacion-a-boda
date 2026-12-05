@@ -302,7 +302,7 @@ footer p{color:var(--soft);font-size:14px;margin:8px 0 0}
   <svg viewBox="0 0 120 50" width="120" aria-hidden="true" id="sprig2"></svg>
   <div class="script" data-k="pareja">Liliana &amp; Evin</div>
   <p id="footTx">30 de enero de 2027 · Suchitoto</p>
-  <p class="demo">Vista previa: fotos de muestra hasta recibir las de los novios. <a href="#admin" style="color:var(--olive)">Abrir panel</a></p>
+  <p class="demo" id="footDemo">Vista previa: fotos de muestra hasta recibir las de los novios. <a href="#admin" style="color:var(--olive)">Abrir panel</a></p>
 </footer>
 </div>
 
@@ -347,7 +347,7 @@ footer p{color:var(--soft);font-size:14px;margin:8px 0 0}
     <h1>Panel de la invitación</h1>
     <p style="color:var(--soft)">Escribe tu PIN de 4 dígitos</p>
     <div class="pin" id="pin"><input inputmode="numeric" maxlength="1" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" aria-label="Dígito 3"><input inputmode="numeric" maxlength="1" aria-label="Dígito 4"></div>
-    <p class="demo">Demo: novios 3001 · administrador 0130</p>
+    <p class="demo" id="pinDemo">Demo: novios 3001 · administrador 0130</p><p class="err" id="pinErr"></p>
   </div></div>
   <div id="app" class="hide">
     <div class="ahead"><div><h1>Invitados</h1><small style="color:var(--soft)" id="role"></small></div><a class="btn" href="#" id="preview">Ver invitación</a></div>
@@ -384,6 +384,7 @@ footer p{color:var(--soft);font-size:14px;margin:8px 0 0}
 
 <script>
 {
+/* URL de la aplicación web de Apps Script (termina en /exec). Vacío = modo demostración en este navegador. */
 const API_URL='';
 const DEF={pareja:'Liliana & Evin',n1:'Liliana',n2:'Evin',full:'Liliana Candelaria García Melgar\n&\nEvin Samuel Dubón Herrera',fecha:'2027-01-30T15:00:00-06:00',frase:'Con la bendición de Dios y nuestras familias',ciudad:'Suchitoto, Cuscatlán',
 ev:[{t:'Ceremonia',h:'3:00 p. m.',l:'Parroquia Santa Lucía, Suchitoto',m:'https://maps.app.goo.gl/DHoDtt2yEvVLz8QV9',w:'Parroquia Santa Lucía Suchitoto'},{t:'Recepción',h:'4:30 p. m.',l:'Restaurante Los Lechones de Lucía, Suchitoto',m:'https://maps.app.goo.gl/REjUx4bXaX9tQtLN8',w:'Los Lechones de Lucia Suchitoto'}],
@@ -488,7 +489,7 @@ const drawList=()=>{const q=$('#gQ').value.trim().toLowerCase(),L=GS.filter(g=>g
   $$('[data-wa]').forEach(a=>{const g=GS.find(x=>x.id===a.dataset.wa);const tx=C.tpl.replace('{nombre}',g.n).replace('{pases}',pz(+g.p)).replace('{enlace}',link(g.id));a.href='https://wa.me/'+(g.t?'503'+g.t.replace(/\D/g,'').slice(-8):'')+'?text='+encodeURIComponent(tx);a.onclick=()=>{g.sent=1;save();setTimeout(drawList,300)}});
   $$('[data-img]').forEach(b=>b.onclick=()=>shareImg(GS.find(x=>x.id===b.dataset.img)));
   $$('[data-more]').forEach(b=>b.onclick=()=>more(GS.find(x=>x.id===b.dataset.more)))};
-const save=()=>api('saveGuests',{pin:PIN,guests:GS});
+const save=()=>api('saveGuests',{pin:PIN,guests:GS}).then(r=>{if(r&&r.error)toast('No se pudo guardar: '+r.error)}).catch(()=>toast('Sin conexión: el cambio no se guardó'));
 const sheet=h=>{$('#sheetIn').innerHTML=h;$('#sheet').classList.add('on')};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet'||e.target.dataset.close!=null)$('#sheet').classList.remove('on')};
 const more=g=>{sheet(`<h3 style="margin-top:0">${esc(g.n)}</h3><div class="form2"><label for="eN">Nombre</label><input class="fld" id="eN" value="${esc(g.n)}"><div class="grid2"><div><label for="eP">Pases</label><input class="fld" id="eP" type="number" min="1" max="10" value="${g.p}"></div><div><label for="eT">WhatsApp</label><input class="fld" id="eT" value="${esc(g.t)}"></div></div></div>
@@ -517,7 +518,7 @@ $('#saveA').onclick=()=>{C.tpl=$('#msgTpl').value;if(ROLE==='admin')C.wa=$('#aWa
 $('#reset').onclick=async()=>{await api('reset',{pin:PIN});const r=await api('login',{pin:PIN});C=r.cfg;GS=r.guests;open2();toast('Datos de demostración restablecidos')};
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tG','tT','tA'].forEach(t=>$('#'+t).classList.toggle('hide',t!==b.dataset.t));$('#adm h1').textContent=b.textContent});
 const open2=()=>{$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#role').textContent=ROLE==='admin'?'Administrador':'Novios';$('#adv').classList.toggle('hide',ROLE!=='admin');$('#msgTpl').value=C.tpl;$('#aWa').value=C.wa;segs();drawTexts();drawList()};
-const pins=$$('#pin input');pins.forEach((p,i)=>{p.oninput=async()=>{p.value=p.value.replace(/\D/g,'');if(p.value&&i<3)pins[i+1].focus();const v=pins.map(x=>x.value).join('');if(v.length===4){const r=await api('login',{pin:v});if(r&&r.role){PIN=v;ROLE=r.role;C={...DEF,...r.cfg};GS=r.guests;open2()}else{$('#pin').classList.remove('shake');void $('#pin').offsetWidth;$('#pin').classList.add('shake');pins.forEach(x=>x.value='');pins[0].focus()}}};p.onkeydown=e=>{if(e.key==='Backspace'&&!p.value&&i)pins[i-1].focus()}});
+const pins=$$('#pin input');pins.forEach((p,i)=>{p.oninput=async()=>{p.value=p.value.replace(/\D/g,'');if(p.value&&i<3)pins[i+1].focus();const v=pins.map(x=>x.value).join('');if(v.length===4){let r;try{r=await api('login',{pin:v})}catch(err){$('#pinErr').textContent='Sin conexión con la hoja. Intenta de nuevo.';pins.forEach(x=>x.value='');pins[0].focus();return}$('#pinErr').textContent=r&&r.error==='pin'?'PIN incorrecto':'';if(r&&r.role){PIN=v;ROLE=r.role;C={...DEF,...r.cfg};GS=r.guests;open2()}else{$('#pin').classList.remove('shake');void $('#pin').offsetWidth;$('#pin').classList.add('shake');pins.forEach(x=>x.value='');pins[0].focus()}}};p.onkeydown=e=>{if(e.key==='Backspace'&&!p.value&&i)pins[i-1].focus()}});
 $('#preview').onclick=e=>{e.preventDefault();location.hash='preview'};
 
 const route=async()=>{const h=location.hash.slice(1);const adm=h==='admin';$('#adm').classList.toggle('hide',!adm);$('#inv').classList.toggle('hide',adm);
@@ -525,6 +526,7 @@ const route=async()=>{const h=location.hash.slice(1);const adm=h==='admin';$('#a
   const id=h.startsWith('i-')?h.slice(2):new URLSearchParams(location.search).get('i');
   try{const r=await api('load',{id});C={...DEF,...r.cfg};G=r.guest}catch(e){C=DEF;G=null}
   render();tickc();scrollTo(0,0);$('#intro').classList.remove('gone');$('#env').classList.remove('open');$('#ew').classList.remove('opened');$('#tools').classList.add('hide');$('#form').classList.remove('hide');$('#done').classList.add('hide');ans=null;$$('.opt button').forEach(x=>x.setAttribute('aria-pressed','false'));$('#step').classList.add('off');$('#names').classList.remove('go');song.pause();setPlay(false)};
+if(API_URL){['#reset','#pinDemo','#footDemo'].forEach(q=>$(q)&&$(q).remove())}
 addEventListener('hashchange',route);route();
 }
 </script>
