@@ -423,7 +423,7 @@ dress:'A comodidad de los invitados',dressNota:'Ven como te sientas bien para ce
 historia:'Aquí va la historia de Liliana y Evin: cómo se conocieron, su primera cita y el momento en que decidieron caminar juntos para siempre.\n\nEste texto se edita desde el panel.',
 regalos:'Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, agradeceremos tu muestra de aprecio en sobre.',
 limite:'2027-01-15',si:'¡Ahí estaré!',siSub:'Cuenten conmigo para celebrar',no:'Esta vez no podré',noSub:'Les envío todo mi cariño',pie1:'Juntos, para siempre',tTag:'INVITACIÓN PARA',tHint:'Toca el sello para abrir',tFaltan:'Faltan',tFaltanSub:'para el día en que decimos «sí»',tItin:'Itinerario',tCal:'Agregar a mi calendario',tVest:'Código de vestimenta',tConsejo:'Un consejo de Suchitoto',tVoltear:'Toca para voltear',tHist:'Nuestra historia',tReg:'Regalos',tConf:'Confirma tu asistencia',tSend:'Enviar confirmación',pie2:'Nuestro lugar favorito es a tu lado',
-caps:['Cómo empezó','Primer viaje','La propuesta','Nuestro lugar','Para siempre'],fotos:[],cancion:'assets/musica/cancion.mp3',
+caps:['Cómo empezó','Primer viaje','La propuesta','Nuestro lugar','Para siempre'],fotos:['assets/fotos/abrazo.jpg|36% 40%','assets/fotos/camino.jpg|50% 50%','assets/fotos/banca.jpg|50% 50%'],cancion:'assets/musica/cancion.mp3',
 wa:'50368245853',fScript:'Mrs Saint Delafield',fTitle:'Gilda Display',tema:'light',musica:'1',tpl:'Hola {nombre}, con mucha alegría te compartimos nuestra invitación de boda. Tienes {pases} reservados. Ábrela aquí: {enlace}'};
 const FONTS={s:[{n:'Mrs Saint Delafield',s:1},{n:'Great Vibes',s:.78},{n:'Parisienne',s:.72},{n:'Pinyon Script',s:.68},{n:'Alex Brush',s:.8},{n:'Allura',s:.84},{n:'Italianno',s:1.05},{n:'Monsieur La Doulaise',s:.9}],
 t:[{n:'Gilda Display',w:''},{n:'Cormorant Garamond',w:':wght@500'},{n:'Playfair Display',w:''},{n:'Cinzel',w:''},{n:'Marcellus',w:''},{n:'Bodoni Moda',w:''}]};
@@ -452,7 +452,7 @@ const pz=n=>n+(n>1?' pases':' pase');
 const link=id=>location.origin+location.pathname+'#i-'+id;
 let C=DEF,G=null;
 
-const ph=(el,i)=>{const src=C.fotos[i];el.innerHTML=src?`<div class="im" style="background-image:url('${esc(src)}')"></div>`:`<div class="im" style="background:${['#7C8665','#5F6650','#8E9A76','#4F5A3F','#A0834F'][i%5]}"></div><div class="ph"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto ${i+1}</div>`};
+const ph=(el,i)=>{const [src,pos]=String((C.fotos||[])[i]||'').split('|');const fig=el.closest('figure.photo');if(fig)fig.classList.toggle('hide',!src&&(C.fotos||[]).length>0);el.innerHTML=src?`<div class="im" style="background-image:url('${esc(src)}');background-position:${esc(pos||'center')}"></div>`:`<div class="im" style="background:${['#7C8665','#5F6650','#8E9A76','#4F5A3F','#A0834F'][i%5]}"></div><div class="ph"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Foto ${i+1}</div>`};
 const render=()=>{
   document.documentElement.dataset.theme=C.tema;{const a=FS(),b=FT(),r=document.documentElement.style;loadFonts([a,b].filter(f=>f!==FONTS.s[0]&&f!==FONTS.t[0]));r.setProperty('--fs','"'+a.n+'",cursive');r.setProperty('--ft','"'+b.n+'",Georgia,serif');r.setProperty('--fss',a.s)}
   $$('[data-k]').forEach(e=>{const v=C[e.dataset.k];if(v!=null)e.textContent=v});
@@ -466,7 +466,7 @@ const render=()=>{
   $('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Boda de '+C.n1+' y '+C.n2)+'&dates='+gc(d0)+'/'+gc(new Date(d0.getTime()+7*36e5))+'&location='+encodeURIComponent(C.ev[0].l)+'&details='+encodeURIComponent(C.ev.map(e=>e.t+' '+e.h+' · '+e.l).join('\n'));
   $$('[data-foto]').forEach(el=>ph(el,+el.dataset.foto));
   $('#pile').innerHTML=`<figure class="pol"><div class="frame" data-f="4"></div><figcaption>${esc((C.caps&&C.caps[0])||'')}</figcaption></figure>`;
-  $$('#pile .frame').forEach(el=>ph(el,+el.dataset.f));
+  $$('#pile .frame').forEach(el=>ph(el,+el.dataset.f));$('#pile').classList.toggle('hide',(C.fotos||[]).length>0&&!C.fotos[4]);
   const p=G?G.p:2;$('#tgName').textContent=G?G.n:'Invitado especial';$('#tgPases').textContent=pz(p)+' reservados';
   $('#who').textContent=G?G.n:'Querido invitado';$('#pases').textContent=pz(p)+' reservados';$('#nameBox').classList.toggle('hide',!!G);
   qty=p;$('#qty').textContent=qty;
