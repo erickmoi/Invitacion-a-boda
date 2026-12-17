@@ -194,6 +194,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bleed .frame{border:0;box-shadow:none;border-radius:0;background:none;height:clamp(440px,84svh,880px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 82%,transparent 100%)}
 .bleed .frame .im{inset:-3% 0;transition:filter 1.8s ease}
 .bleed .frame[data-foto="0"]{height:auto;aspect-ratio:1.1}
+.bleed .frame[data-foto="2"]{height:auto;aspect-ratio:9/16;max-width:520px;margin:0 auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+.bleed .frame[data-foto="2"] .im{inset:0;transform:none!important;background-size:cover}
 .bleed figcaption{margin-top:-34px;position:relative;padding:0 18px}
 [data-r=soft]{transform:none;opacity:0;transition:opacity 1.6s ease}[data-r=soft] .im{filter:blur(6px) saturate(.85)}[data-r=soft].in .im{filter:none}
 .photo figcaption{text-align:center;font:34px/1.1 var(--fs);color:var(--olive);margin-top:14px}
